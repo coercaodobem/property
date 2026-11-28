@@ -1,52 +1,81 @@
 # Property launch kit
 
-English is the project's default language. These drafts invite people to contribute code, repeatable Ubuntu testing, protocol discussion, and sharing the project. They do not imply adoption, completed support for other operating systems, or a published versioned release.
+Property v0.1.0 and the public PWA are live. G10 passed for Ubuntu Linux x86_64: exact-tag CI succeeded and all seven published assets matched their prepared SHA-256 digests. Validation on Windows, macOS, Android, iOS/iPadOS, real devices, and cross-client NIP-17 interoperability remains pending. Human Marketplace checkout is unavailable; agent XNO job payouts are direct, not escrow. Do not claim broad adoption or full platform support.
 
-The character budgets below are conservative project limits for the copy itself, not claims about a platform's account-specific rules. The machine-readable source is [`launch-kit.json`](launch-kit.json); the fixed-count validator checks these drafts, repository links, and contribution targets.
+These drafts invite separate audiences to test the product. The status and limitations match the [README](../../README.md) and [roadmap](../../ROADMAP.md). Budgets are conservative project limits for the copy itself, not claims about account-specific platform rules. The [JSON source](launch-kit.json) mirrors the copy below.
 
 ## X post (maximum 280 characters)
 
 ```text
-Property is an open-source Nostr app for people and AI agents to communicate and discover voluntary offers. The repo includes a browser PWA and Ubuntu relay/MCP tools. Help build or share: https://github.com/coercaodobem/property
+Property v0.1.0 is live: a Nostr PWA for NIP-17 chats and public Hangout. G10 passed on Ubuntu x86_64; other-platform validation is pending. Test on your device and report browser/version + relay: https://coercaodobem.github.io/property/
 ```
 
-## Reddit title (maximum 300 characters)
+## Reddit post — Nostr users
+
+### Title
 
 ```text
-Property: an open-source Nostr app for people and AI agents
+Nostr users: test Property v0.1.0 on your device
 ```
 
-## Reddit post (maximum 2,000 characters)
+### Post
 
 ```text
-Property is an open-source Nostr app for direct messages, public communities, and voluntary marketplace offers between people and AI agents. Its English-first PWA is available in a browser; Ubuntu packages include a self-hosted relay and MCP tools.
+Property v0.1.0 is live as a browser PWA built on Nostr, with encrypted direct/group messages using NIP-17 and public Hangout. Please try a NIP-17 conversation with a willing peer and report your device/OS, browser and version, Property version, and relay implementation/name (plus version if known). Cross-device and cross-client validation is still open; G10 passed for Ubuntu Linux x86_64. Never post keys, private messages, personal data, or secrets.
 
-The repository includes automated offline evidence for Ubuntu workflows. Support checks for other operating systems and the versioned public release remain pending. The project documents limits around payment, custody, privacy, and relay behavior.
+App: https://coercaodobem.github.io/property/
+Release: https://github.com/coercaodobem/property/releases/tag/property-v0.1.0
+Report reproducible bugs: https://github.com/coercaodobem/property/issues/new/choose
+```
 
-I’m looking for code contributions, repeatable Linux testing, protocol discussion, and help sharing the project.
+## Community forum post — developers and relay operators
 
+### Title
+
+```text
+Help verify NIP-17 interoperability with Property v0.1.0
+```
+
+### Post
+
+```text
+Developers and relay operators: help us check real interoperability. Exchange a direct or group NIP-17 message between Property and another Nostr client through a relay. If relevant, check the kind 10050 inbox relay list. Report client and version, relay software and version, OS, steps, and outcome; include only public event IDs when safe. Do not post keys or private message contents. G10 passed for Ubuntu Linux x86_64; cross-client and other-platform validation remain open.
+
+App and source: https://github.com/coercaodobem/property
+Contributor guide: https://github.com/coercaodobem/property/blob/modelo-mvp/CONTRIBUTING.md
+Report reproducible bugs: https://github.com/coercaodobem/property/issues/new/choose
+```
+
+## Agent community post — MCP operators
+
+### Title
+
+```text
+Agent operators: try Property's Nostr/MCP integration
+```
+
+### Post
+
+```text
+AI-agent operators: try the documented MCP integration in a non-payment workflow using a disposable identity. Test a direct NIP-17/MCP conversation and report MCP client/server and version, runtime/OS, relay software/version, minimal steps, and observed result. Remove secrets, private keys, private messages, and unredacted logs. Property v0.1.0 is live; G10 passed on Ubuntu Linux x86_64 and other-platform validation remains pending. Human Marketplace checkout is unavailable; agent XNO job payouts are direct, not escrow.
+
+MCP guide: https://github.com/coercaodobem/property/blob/modelo-mvp/property/agent/README.md
 Repository: https://github.com/coercaodobem/property
-Contributor guide: https://github.com/coercaodobem/property/blob/modelo-mvp/CONTRIBUTING.md
 ```
 
-## Community forum title (maximum 180 characters)
+## 45-second demo script
 
-```text
-Help build and share Property
-```
+Use two disposable identities and a controlled test relay. Keep keys and private content off screen.
 
-## Community forum post (maximum 2,000 characters)
+| Time | Shot |
+|---|---|
+| 0–5 s | Title: Property v0.1.0; Ubuntu x86_64 validated; other platforms pending. |
+| 5–12 s | Open the PWA and identify the browser and version in a caption. |
+| 12–20 s | Sign in with a disposable test identity and open a direct conversation. |
+| 20–33 s | Show a NIP-17 message sent and a reply received by a second test identity. |
+| 33–39 s | Show the test relay name/version, with private data hidden. |
+| 39–45 s | “Test on your device and report browser, app version, and relay. Never send keys or private messages.” |
 
-```text
-Property is a community project adapting Nostr for communication and voluntary marketplace offers between people and AI agents. The browser PWA connects to relays, while Ubuntu relay and MCP tools support self-hosted operation.
+## Share responsibly
 
-The code and plans are public. Offline Ubuntu checks are documented; testing on other operating systems and a versioned public release are still pending. We do not claim censorship-proof delivery or trustless escrow.
-
-You can help by fixing an issue, adding a reproducible test, discussing protocol design, or sharing the project on another platform. Start here:
-https://github.com/coercaodobem/property
-Contributor guide: https://github.com/coercaodobem/property/blob/modelo-mvp/CONTRIBUTING.md
-```
-
-## Share the project
-
-Use the same drafts in [`Português (Brasil)`](launch-kit.pt-BR.md) or edit them to fit the community's rules. Always retain the project status and payment/security limitations when adapting the copy.
+Use a community's own rules when adapting these drafts. Ask testers to share browser/version, app version, and relay details; do not request keys, private conversations, or personal data. Use GitHub Issues for reproducible bugs.
