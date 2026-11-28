@@ -56,31 +56,40 @@
   },
   "demo_script": {
     "duration_seconds": 45,
-    "setup": "Use duas identidades descartáveis e um relay de teste controlado; não mostre chaves nem conteúdo pessoal.",
+    "setup": {
+      "en": "Use two disposable identities and a controlled test relay; keep keys and personal content off screen.",
+      "pt-BR": "Use duas identidades descartáveis e um relay de teste controlado; não mostre chaves nem conteúdo pessoal."
+    },
     "shots": [
       {
         "time": "00-05",
-        "visual": "Cartela: Property v0.1.0; G10 Ubuntu x86_64 validado; outras plataformas pendentes."
+        "en": "Title: Property v0.1.0; Ubuntu x86_64 validated; other platforms pending.",
+        "pt-BR": "Cartela: Property v0.1.0; Ubuntu x86_64 validado; outras plataformas pendentes."
       },
       {
         "time": "05-12",
-        "visual": "Abra a PWA e mostre a interface no navegador; identifique o navegador e a versão como legenda."
+        "en": "Open the PWA and identify the browser and version in a caption.",
+        "pt-BR": "Abra a PWA e identifique navegador e versão em uma legenda."
       },
       {
         "time": "12-20",
-        "visual": "Entre com uma identidade descartável e abra uma conversa direta."
+        "en": "Sign in with a disposable test identity and open a direct conversation.",
+        "pt-BR": "Entre com uma identidade descartável e abra uma conversa direta."
       },
       {
         "time": "20-33",
-        "visual": "Mostre uma mensagem NIP-17 enviada e a resposta recebida por uma segunda identidade de teste."
+        "en": "Show a NIP-17 message sent and a reply received by a second test identity.",
+        "pt-BR": "Mostre uma mensagem NIP-17 enviada e uma resposta recebida por uma segunda identidade de teste."
       },
       {
         "time": "33-39",
-        "visual": "Mostre o nome/versão do relay de teste; oculte dados privados."
+        "en": "Show the test relay name/version, with private data hidden.",
+        "pt-BR": "Mostre nome/versão do relay de teste, ocultando dados privados."
       },
       {
         "time": "39-45",
-        "visual": "Convite: teste no seu dispositivo e reporte navegador, versão do app e relay; não envie chaves ou mensagens privadas."
+        "en": "Test on your device and report browser, app version, and relay. Never send keys or private messages.",
+        "pt-BR": "Teste no seu dispositivo e informe navegador, versão do app e relay. Nunca envie chaves ou mensagens privadas."
       }
     ]
   }
