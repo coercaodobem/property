@@ -340,6 +340,10 @@ async function runPwaIntegration(agent, relayUrl) {
     await page.locator('#message-input').fill(afterReloadBody);
     await page.locator('#send-form button[type="submit"]').click();
     await page.locator('.message-row.mine').filter({ hasText: afterReloadBody }).waitFor();
+    await page.waitForFunction(async body => {
+      const db = await new Promise((resolve, reject) => { const request = indexedDB.open('liberdade-local-v1'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      return await new Promise((resolve, reject) => { const tx = db.transaction('messages', 'readonly'), request = tx.objectStore('messages').getAll(); tx.oncomplete = () => resolve(request.result.some(item => item.direction === 'sent' && item.text === body && item.status === 'sent')); tx.onerror = () => reject(tx.error); });
+    }, afterReloadBody, { timeout: 15000 });
     const afterReloadEvents = await query(agent, [relayUrl], { kinds: [1059], '#p': [agent.pubkey], limit: 500 });
     const afterReloadAccepted = [];
     for (const event of afterReloadEvents.events) {
