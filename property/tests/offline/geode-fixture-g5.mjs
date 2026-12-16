@@ -44,7 +44,7 @@ export async function prepareGeodeRuntime(baseDir) {
   await rm(archivePath, { force: true });
   const binary = path.join(runtimeDir, 'geode/bin/geode');
   await access(binary);
-  return { binary, runtimeDir, geodeSha256: GEODE_SHA256 };
+  return { binary, runtimeDir, geodeSha256: GEODE_SHA256, archiveBytes: ARCHIVE_BYTES };
 }
 
 async function waitForRelay(port, child, logPath) {

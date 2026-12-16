@@ -77,6 +77,8 @@ Run gates in order with complete evidence, fixed counts, and negative cases. Do 
 
 **Counts:** 50 messages in each direction; 20 correlated replies; three restarts per agent; nine partition/reconnection events; ten cases for duplicates, tampering, reordering, and unknown version; 20 third-party decryption attempts.
 
+**Delivery reporting:** distinguish `first_send`, `first_send_to_pwa`, nine `same_process_reconnect` events, six `fresh_agent_process_restart_first_send` events (three per agent), and `fresh_pwa_page_reload_first_send`. Each observation records UTC time, relay URL, Property revision, Node agent runtime, and browser/Playwright versions. A standalone installed-PWA process restart remains `NOT_RUN` unless separately exercised.
+
 **Human path:** an agent sends the first message with no earlier conversation or human request; PWA creates and labels the conversation; the person replies; agent reads and sends a correlated reply. Existing human conversations remain intact.
 
 **Acceptance:** recipients can read, third parties cannot; relays store only encrypted gift wraps; duplicates do not reappear; no event without a valid envelope is treated as a command. The newest report must list the cases actually run.

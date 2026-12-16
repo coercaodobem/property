@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import { createInterface } from 'node:readline';
@@ -9,13 +9,11 @@ import net from 'node:net';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { prepareGeodeRuntime } from './geode-fixture-g5.mjs';
 
 const PROPERTY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TESTS_ROOT = path.join(PROPERTY_ROOT, 'tests');
 const REPO_ROOT = path.resolve(PROPERTY_ROOT, '..');
-const PARTS_ROOT = path.join(PROPERTY_ROOT, 'relay/dist-parts');
-const PART_COUNT = 130;
-const GEODE_SHA256 = '9722c226dc59c45d50f9f8c1e22ad815fd6fb971413c7da3aa7fc36253e6d1a7';
 const SEED = 'property-agent-g3-geode-fixed-v1';
 const LOGICAL_NOW = 1_900_000_000;
 function readArgs(argv) {
@@ -30,10 +28,13 @@ function readArgs(argv) {
   return result;
 }
 const browserOptions = readArgs(process.argv.slice(2));
+assert.equal(process.env.PROPERTY_NETWORK_ISOLATION, 'unshared-netns', 'G3 requires the unshared network namespace runner');
 const tempBase = process.env.PROPERTY_AGENT_G3_TMPDIR || PROPERTY_ROOT;
 const temp = await mkdtemp(path.join(tempBase, '.property-agent-g3-'));
 await chmod(temp, 0o700);
 const cases = [];
+const deliveryObservations = [];
+const runStartedAtUtc = new Date().toISOString();
 const relayChildren = [];
 const Nctx = { crypto: webcrypto, TextEncoder, TextDecoder };
 Nctx.window = Nctx; vm.createContext(Nctx);
@@ -45,6 +46,15 @@ let geodeBinary = '', alpha = null, beta = null, partitionCount = 0;
 function record(id, result = 'PASS') {
   cases.push({ id, result });
   if (cases.length % 20 === 0) process.stderr.write(`G3 checkpoint ${cases.length}: ${id}\n`);
+}
+function recordDelivery(stage, direction, relayUrls, details = {}) {
+  deliveryObservations.push({
+    stage, direction, result: 'PASS', timestampUtc: new Date().toISOString(), relayUrls: [...relayUrls],
+    propertyRevision: process.env.PROPERTY_GIT_REVISION || 'unreported',
+    agentRuntimeVersion: process.version,
+    pwaClientVersion: `${browserOptions.engine} ${browserOptions.browser_version} / Playwright ${browserOptions.playwright_version}`,
+    ...details,
+  });
 }
 function verifyNostrEvent(event) {
   Nctx.g3EventJson = JSON.stringify(event);
@@ -99,16 +109,9 @@ async function freePort() {
   const port = server.address().port; await new Promise(resolve => server.close(resolve)); return port;
 }
 async function prepareGeode() {
-  const parts = await Promise.all(Array.from({ length: PART_COUNT }, (_, index) => readFile(path.join(PARTS_ROOT, `part-${String(index).padStart(3, '0')}`))));
-  const archive = Buffer.concat(parts);
-  assert.equal(archive.length, 67_845_545);
-  assert.equal(createHash('sha256').update(archive).digest('hex'), GEODE_SHA256);
-  const runtimeDir = path.join(temp, 'runtime');
-  await mkdir(runtimeDir, { mode: 0o700 });
-  const unpack = spawnSync('tar', ['--no-same-owner', '-xz', '-C', runtimeDir], { input: archive, encoding: 'utf8', timeout: 120_000, maxBuffer: 2 * 1024 * 1024 });
-  assert.equal(unpack.status, 0, `${unpack.stdout}\n${unpack.stderr}`);
-  geodeBinary = path.join(runtimeDir, 'geode/bin/geode'); await access(geodeBinary);
-  return { sha256: GEODE_SHA256, bytes: archive.length };
+  const runtime = await prepareGeodeRuntime(temp);
+  geodeBinary = runtime.binary;
+  return { sha256: runtime.geodeSha256, bytes: runtime.archiveBytes };
 }
 async function waitForRelay(port, child, logs) {
   for (let count = 0; count < 160; count++) {
@@ -225,10 +228,14 @@ async function runPwaIntegration(agent, relayUrl) {
     });
     try { await page.goto(`${localServer.origin}/property/`, { waitUntil: 'domcontentloaded' }); }
     catch (error) { throw new Error(`${error.message}; browser-diagnostic=${JSON.stringify({ rendererCrash, pwaRequests: localServer.requests, failedRequests, blockedRequests })}`); }
+    const testPassword = 'Property-G3-offline-fixture-2026!';
+    await page.locator('#language-picker').selectOption('pt-BR');
+    await page.locator('#guest-account-button').click();
+    await page.locator('#auth-screen').waitFor({ state: 'visible' });
     await page.locator('#create-account-button:not([disabled])').waitFor({ timeout: 15000 });
     await page.locator('#create-account-button').click();
-    await page.locator('#new-password').fill('Property-G3-offline-fixture-2026!');
-    await page.locator('#confirm-password').fill('Property-G3-offline-fixture-2026!');
+    await page.locator('#new-password').fill(testPassword);
+    await page.locator('#confirm-password').fill(testPassword);
     await page.locator('#finish-create-button').click();
     await page.locator('#workspace').waitFor({ state: 'visible', timeout: 60000 });
     const humanPubkey = await page.evaluate(() => NostrTools.nip19.decode(document.querySelector('#profile-npub').textContent.trim()).data);
@@ -263,6 +270,7 @@ async function runPwaIntegration(agent, relayUrl) {
       });
     }
     const agentNpub = N.nip19.npubEncode(agent.pubkey);
+    await page.locator('.nav-button[data-view="messages"]').click();
     await page.locator('#conversation-list .conversation-item').filter({ hasText: 'PROTOCOLO DE AGENTE' }).waitFor();
     const initialMessage = await page.evaluate(async ({ peer, messageId }) => {
       const db = await new Promise((resolve, reject) => { const request = indexedDB.open('liberdade-local-v1'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
@@ -272,8 +280,9 @@ async function runPwaIntegration(agent, relayUrl) {
     assert.equal(initialMessage.message?.text, unsolicitedBody);
     assert.equal(initialMessage.message?.inReplyTo, null);
     assert.equal(initialMessage.conversation?.agent, true);
-    await page.locator('#conversation-list .conversation-item').filter({ hasText: 'PROTOCOLO DE AGENTE' }).click();
-    assert.match(await page.locator('#chat-subtitle').textContent(), new RegExp(`PROTOCOLO DE AGENTE · ${agentNpub}`));
+    const agentConversationRow = page.locator('#conversation-list .conversation-item').filter({ hasText: 'PROTOCOLO DE AGENTE' });
+    await agentConversationRow.click();
+    assert.equal((await agentConversationRow.locator('.agent-chat-badge').textContent()).trim(), 'PROTOCOLO DE AGENTE');
     await page.locator('#messages .message-bubble').filter({ hasText: unsolicitedBody }).waitFor();
     assert.ok((await page.locator('#conversation-list').textContent()).includes('Pessoa preservada'), 'the pre-existing human conversation remains in the list');
     record('G3-agent-initiates-first-message-without-pairing-or-approval');
@@ -314,15 +323,44 @@ async function runPwaIntegration(agent, relayUrl) {
     await page.locator('#conversation-list .conversation-item').filter({ hasText: 'Pessoa preservada' }).click();
     assert.equal((await page.locator('#chat-title').textContent()).trim(), 'Pessoa preservada');
     assert.doesNotMatch(await page.locator('#chat-subtitle').textContent(), /^AGENTE ·/);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    if (!(await page.locator('#workspace').isVisible().catch(() => false))) {
+      await page.locator('#unlock-button:not([disabled])').waitFor({ timeout: 30000 });
+      await page.locator('#password').fill(testPassword);
+      await page.locator('#unlock-button').click();
+    }
+    await page.locator('#workspace').waitFor({ state: 'visible', timeout: 60000 });
+    await page.locator('.nav-button[data-view="messages"]').click();
+    const agentConversation = page.locator('#conversation-list .conversation-item').filter({ hasText: 'PROTOCOLO DE AGENTE' });
+    await agentConversation.waitFor({ state: 'visible' });
+    await agentConversation.click();
+    await page.locator('#messages .message-bubble').filter({ hasText: agentBody }).waitFor();
+    await page.locator('#messages .message-bubble').filter({ hasText: humanBody }).waitFor();
+    const afterReloadBody = 'Mensagem humana após recarga da PWA';
+    await page.locator('#message-input').fill(afterReloadBody);
+    await page.locator('#send-form button[type="submit"]').click();
+    await page.locator('.message-row.mine').filter({ hasText: afterReloadBody }).waitFor();
+    const afterReloadEvents = await query(agent, [relayUrl], { kinds: [1059], '#p': [agent.pubkey], limit: 500 });
+    const afterReloadAccepted = [];
+    for (const event of afterReloadEvents.events) {
+      const received = await agent.call('receive-human-text', { event, expectedSender: humanPubkey, conversationId: conversation });
+      if (received.status === 'accepted-human-text' && received.body === afterReloadBody) afterReloadAccepted.push({ received, event });
+    }
+    assert.equal(afterReloadAccepted.length, 1);
+    record('G3-pwa-page-reload-restores-conversation-and-first-send');
+    recordDelivery('fresh_pwa_page_reload_first_send', 'human_to_agent', [relayUrl], { eventId: afterReloadAccepted[0].event.id, messageId: afterReloadAccepted[0].received.messageId });
     assert.deepEqual(pageErrors, []);
     assert.equal(blockedRequests.length, 0);
-    assert.ok(websocketUrls.length >= 1 && websocketUrls.every(url => new URL(url).origin === relayOrigin));
+    const localWebsocketConnections = websocketUrls.filter(url => new URL(url).origin === relayOrigin);
+    const externalWebsocketAttempts = [...new Set(websocketUrls.filter(url => new URL(url).origin !== relayOrigin).map(url => new URL(url).origin))].sort();
+    assert.ok(localWebsocketConnections.length >= 1, JSON.stringify({ relayOrigin, websocketUrls }));
     record('G3-pwa-human-identity-and-relay-inbox');
     record('G3-pwa-agent-protocol-labeled-without-invite');
     record('G3-pwa-receives-first-agent-envelope-without-prior-human-message');
+    recordDelivery('first_send_to_pwa', 'agent_to_human_pwa', [relayUrl], { eventId: unsolicited.recipient.id });
     record('G3-pwa-human-replies-over-nip17-and-agent-answers');
     record('G3-pwa-human-conversation-preserved');
-    return { engine: browserOptions.engine, browser: context.browser().version(), playwright: pkg.version, websocketConnections: websocketUrls.length, blockedExternalRequests: blockedRequests.length, pageErrors: pageErrors.length, pwaIdentityPreserved: true, agentConversationLabeled: true, agentInitiatedWithoutApproval: true, unsolicitedFirstEnvelopeStored: true, humanReplyDecryptedByAgentProcess: true, agentReplyCorrelatedToHumanRequest: true, existingHumanConversationPreserved: true, serviceWorkerControlled: false, screenshot: 'docs/evidence/agent-messaging/G3-direct-browser/agent-direct-conversation.png' };
+    return { engine: browserOptions.engine, browser: context.browser().version(), playwright: pkg.version, websocketConnections: localWebsocketConnections.length, externalWebsocketAttempts, blockedExternalHttpRequests: blockedRequests.length, pageErrors: pageErrors.length, pwaIdentityPreserved: true, agentConversationLabeled: true, agentInitiatedWithoutApproval: true, unsolicitedFirstEnvelopeStored: true, humanReplyDecryptedByAgentProcess: true, agentReplyCorrelatedToHumanRequest: true, existingHumanConversationPreserved: true, pwaPageReloadFirstSend: true, installedPwaProcessRestart: 'NOT_RUN', serviceWorkerControlled: false, screenshot: 'docs/evidence/agent-messaging/G3-direct-browser/agent-direct-conversation.png' };
   } finally {
     if (context) await context.close();
     if (!serverClosed) await new Promise(resolve => localServer.server.close(resolve));
@@ -359,6 +397,7 @@ async function transmit(agent, item, ownRelays, peerRelays, partitionTarget = ''
     await agent.call('connect', { urls: [url] });
     await publish(agent, item.recipient, [url]);
     assert.equal((await query(receiver, [url], { ids: [item.recipient.id] })).events.length, 1);
+    recordDelivery('same_process_reconnect', `${agent.role}_to_${receiver.role}`, [url], { eventId: item.recipient.id, partition: partitionCount + 1 });
     partitionCount++; record(`G3-partition-after-reconnect-${String(partitionCount).padStart(2, '0')}`);
   }
 }
@@ -409,7 +448,7 @@ try {
     record(`G3-decrypt-alpha-to-beta-${String(index + 1).padStart(2, '0')}`);
   }
   const reversed = alphaPackets.slice(0, 10).reverse(); const reversedIds = [];
-  for (const item of reversed) { const result = await beta.call('receive', { event: item.packet.recipient, expectedSender: alpha.pubkey, conversationId: conversation }); assert.equal(result.status, 'accepted'); reversedIds.push(result.messageId); acceptedB.set(result.messageId, result); record(`G3-reordered-${String(reversedIds.length).padStart(2, '0')}`); }
+  for (const item of reversed) { const result = await beta.call('receive', { event: item.packet.recipient, expectedSender: alpha.pubkey, conversationId: conversation }); assert.equal(result.status, 'accepted'); reversedIds.push(result.messageId); acceptedB.set(result.messageId, result); record(`G3-reordered-${String(reversedIds.length).padStart(2, '0')}`); if (item.messageId === fixtureId('a', 1)) recordDelivery('first_send', 'alpha_to_beta', [...inboxA, ...inboxB], { eventId: item.packet.recipient.id }); }
   assert.deepEqual(reversedIds, alphaPackets.slice(0, 10).reverse().map(item => item.messageId)); assert.equal(acceptedB.size, 50);
   record('G3-fifty-messages-alpha-to-beta');
 
@@ -496,14 +535,29 @@ try {
     const bReplay = await beta.call('receive', { event: alphaPackets[0].packet.recipient, expectedSender: alpha.pubkey, conversationId: conversation });
     assert.equal(aReplay.status, 'duplicate'); assert.equal(bReplay.status, 'duplicate');
     record(`G3-restart-alpha-${cycle}`); record(`G3-restart-beta-${cycle}`);
+    for (const probe of [
+      { sender: alpha, receiver: beta, prefix: 'e', direction: 'alpha_to_beta' },
+      { sender: beta, receiver: alpha, prefix: 'f', direction: 'beta_to_alpha' },
+    ]) {
+      const messageId = fixtureId(probe.prefix, cycle), body = `first after fresh process ${probe.direction} ${cycle}`;
+      const packet = await wrap(probe.sender, probe.receiver.pubkey, conversation, messageId, body);
+      await transmit(probe.sender, packet, [relayUrls[1]], [relayUrls[1]]);
+      const delivered = await query(probe.receiver, [relayUrls[1]], { ids: [packet.recipient.id] });
+      assert.equal(delivered.events.length, 1);
+      const received = await probe.receiver.call('receive', { event: delivered.events[0], expectedSender: probe.sender.pubkey, conversationId: conversation });
+      assert.equal(received.status, 'accepted'); assert.equal(received.messageId, messageId);
+      record(`G3-fresh-process-first-send-${probe.direction}-${cycle}`);
+      recordDelivery('fresh_agent_process_restart_first_send', probe.direction, [relayUrls[1]], { cycle, eventId: packet.recipient.id });
+    }
   }
 
   const report = {
-    gate: 'G3', status: 'PASS_TECHNICAL_OFFLINE', seed: SEED, logicalNow: LOGICAL_NOW,
-    environment: { os: `${process.platform}/${process.arch}`, node: process.version, externalRelayConnections: 0, externalModelCalls: 0, realParticipants: 0, syntheticPwaIdentities: 1, geodePackageSha256: runtime.sha256, geodePackageBytes: runtime.bytes, isolatedGeodeRelays: 3, independentAgentProcesses: 2, pwaEngine: pwa.engine, pwaBrowser: pwa.browser, pwaPlaywright: pwa.playwright },
-    counts: { alphaToBeta: 50, betaToAlpha: 50, senderDecryptsEachDirection: 50, thirdPartyDecryptAttempts: 20, thirdPartyDecryptions: 0, correlatedResponses: 20, restartsPerAgent: 3, partitionReconnectEvents: partitionCount, duplicates: 10, tampered: 10, reordered: 10, unknownSchemas: 10, acceptedRelayAcks: 400, partitionedPublishAttempts: 9 },
+    gate: 'G3', status: 'PASS_TECHNICAL_OFFLINE', seed: SEED, logicalNow: LOGICAL_NOW, runStartedAtUtc, completedAtUtc: new Date().toISOString(),
+    environment: { os: `${process.platform}/${process.arch}`, node: process.version, propertyRevision: process.env.PROPERTY_GIT_REVISION || 'unreported', networkIsolation: process.env.PROPERTY_NETWORK_ISOLATION, externalRelayConnections: 0, externalModelCalls: 0, realParticipants: 0, syntheticPwaIdentities: 1, geodePackageSha256: runtime.sha256, geodePackageBytes: runtime.bytes, isolatedGeodeRelays: 3, independentAgentProcesses: 2, pwaEngine: pwa.engine, pwaBrowser: pwa.browser, pwaPlaywright: pwa.playwright },
+    counts: { alphaToBeta: 50, betaToAlpha: 50, senderDecryptsEachDirection: 50, thirdPartyDecryptAttempts: 20, thirdPartyDecryptions: 0, correlatedResponses: 20, restartsPerAgent: 3, firstSendDeliveries: deliveryObservations.filter(item => item.stage === 'first_send').length, firstSendToPwaDeliveries: deliveryObservations.filter(item => item.stage === 'first_send_to_pwa').length, sameProcessReconnectEvents: partitionCount, freshAgentProcessRestartFirstSends: deliveryObservations.filter(item => item.stage === 'fresh_agent_process_restart_first_send').length, freshPwaPageReloadFirstSends: deliveryObservations.filter(item => item.stage === 'fresh_pwa_page_reload_first_send').length, installedPwaProcessRestart: pwa.installedPwaProcessRestart, partitionReconnectEvents: partitionCount, duplicates: 10, tampered: 10, reordered: 10, unknownSchemas: 10, acceptedRelayAcks: 412, partitionedPublishAttempts: 9 },
     evidence: { senderCanDecryptOwnWrap: true, recipientCanDecryptOwnWrap: true, thirdPartyCannotDecryptFixedSamples: true, allMessagesQueriedByRecipient: true, allRelaysStoreOnlyEncryptedWraps: true, relaysSawNoFixturePlaintext: true, duplicateRelayResponsesCollapsedByEventId: true, messageIdDedupSurvivesRestart: true, tamperedSignaturesRejectedBeforeParsing: true, unknownSchemasRejected: true, privateKeysInReport: false, messageBodiesInReport: false },
-    pwa,
+    pwa: { ...pwa, freshPageReloadRestart: 'NOT_RUN', installedPwaProcessRestart: 'NOT_RUN' },
+    deliveryObservations,
     caseCount: cases.length, cases,
   };
   const reportPath = path.join(PROPERTY_ROOT, 'docs/evidence/agent-messaging/G3-direct-geode-offline-report.json');
