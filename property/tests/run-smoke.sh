@@ -98,6 +98,13 @@ do
   printf '\n== %s ==\n' "$test_file"
   if [[ "$test_file" == *.sh ]]; then
     bash "$TEST_DIR/$test_file"
+  elif [[ "$test_file" == "protocol-contract-g1.mjs" ]]; then
+    # Smoke runs must not overwrite the archived G1 evidence snapshot.
+    g1_output="$(mktemp -d)"
+    trap 'rm -rf -- "$g1_output"' EXIT
+    node "$TEST_DIR/$test_file" "$g1_output"
+    rm -rf -- "$g1_output"
+    trap - EXIT
   else
     node "$TEST_DIR/$test_file"
   fi
