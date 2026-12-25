@@ -75,6 +75,8 @@ Gates devem ser executados em ordem, com evidência completa, contagens fixas e 
 
 **Contagens:** 50 mensagens por direção; 20 respostas correlacionadas; três reinícios por agente; nove eventos de partição/reconexão; dez casos de duplicata, adulteração, reordenação e versão desconhecida; 20 tentativas de descriptografia por terceiro.
 
+**Relato de entrega:** separar `first_send`, `first_send_to_pwa`, nove eventos `same_process_reconnect`, seis envios `fresh_agent_process_restart_first_send` (três por agente) e `fresh_pwa_page_reload_first_send`. Cada observação registra horário UTC, URL do relay, revisão do Property, runtime Node do agente e versões do navegador/Playwright. Reinício do processo de uma PWA instalada permanece `NOT_RUN` até ser exercitado separadamente.
+
 **Caminho humano:** agente envia a primeira mensagem sem conversa prévia nem pedido humano; PWA cria e rotula a conversa; pessoa responde; agente lê a resposta e envia resposta correlacionada. Conversa humana já existente permanece intacta.
 
 **Aceite:** destinatários leem, terceiros não; relay armazena somente gift wraps cifrados; duplicatas não reaparecem; nenhum evento sem envelope válido é tratado como comando. Relatório mais recente deve registrar exatamente os casos executados.

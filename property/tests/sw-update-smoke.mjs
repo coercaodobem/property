@@ -37,7 +37,7 @@ await pending;
 assert.ok(requests.length >= 14);
 assert.ok(requests.every(request => request.cache === 'reload'), 'install must refresh stale browser HTTP cache');
 const cachedUrls = new Set(requests.map(request => request.url));
-for (const page of ['index.html', 'about.html']) {
+for (const page of ['index.html', 'about.html', 'about.pt-BR.html']) {
   const html = await readFile(new URL(`../web/${page}`, import.meta.url), 'utf8');
   for (const match of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)) {
     assert.ok(cachedUrls.has(new URL(match[1], scope).href), `offline shell covers ${match[1]}`);

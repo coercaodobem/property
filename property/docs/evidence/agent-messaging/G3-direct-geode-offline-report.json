@@ -3,20 +3,24 @@
   "status": "PASS_TECHNICAL_OFFLINE",
   "seed": "property-agent-g3-geode-fixed-v1",
   "logicalNow": 1900000000,
+  "runStartedAtUtc": "2026-12-16T02:50:40.505Z",
+  "completedAtUtc": "2026-12-16T02:50:59.703Z",
   "environment": {
     "os": "linux/x64",
     "node": "v22.22.1",
+    "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+    "networkIsolation": "unshared-netns",
     "externalRelayConnections": 0,
     "externalModelCalls": 0,
     "realParticipants": 0,
     "syntheticPwaIdentities": 1,
-    "geodePackageSha256": "9722c226dc59c45d50f9f8c1e22ad815fd6fb971413c7da3aa7fc36253e6d1a7",
-    "geodePackageBytes": 67845545,
+    "geodePackageSha256": "f4df2638e6893291e2ef31ee69e2f0fd9791a7d3c5d13688a27f6a61b96843cd",
+    "geodePackageBytes": 67366883,
     "isolatedGeodeRelays": 3,
     "independentAgentProcesses": 2,
     "pwaEngine": "firefox",
     "pwaBrowser": "153.0",
-    "pwaPlaywright": "1.62.1"
+    "pwaPlaywright": "1.64.1"
   },
   "counts": {
     "alphaToBeta": 50,
@@ -26,12 +30,18 @@
     "thirdPartyDecryptions": 0,
     "correlatedResponses": 20,
     "restartsPerAgent": 3,
+    "firstSendDeliveries": 1,
+    "firstSendToPwaDeliveries": 1,
+    "sameProcessReconnectEvents": 9,
+    "freshAgentProcessRestartFirstSends": 6,
+    "freshPwaPageReloadFirstSends": 1,
+    "installedPwaProcessRestart": "NOT_RUN",
     "partitionReconnectEvents": 9,
     "duplicates": 10,
     "tampered": 10,
     "reordered": 10,
     "unknownSchemas": 10,
-    "acceptedRelayAcks": 400,
+    "acceptedRelayAcks": 412,
     "partitionedPublishAttempts": 9
   },
   "evidence": {
@@ -51,9 +61,13 @@
   "pwa": {
     "engine": "firefox",
     "browser": "153.0",
-    "playwright": "1.62.1",
-    "websocketConnections": 3,
-    "blockedExternalRequests": 0,
+    "playwright": "1.64.1",
+    "websocketConnections": 4,
+    "externalWebsocketAttempts": [
+      "wss://nostr.mom",
+      "wss://relay.primal.net"
+    ],
+    "blockedExternalHttpRequests": 0,
     "pageErrors": 0,
     "pwaIdentityPreserved": true,
     "agentConversationLabeled": true,
@@ -62,10 +76,268 @@
     "humanReplyDecryptedByAgentProcess": true,
     "agentReplyCorrelatedToHumanRequest": true,
     "existingHumanConversationPreserved": true,
+    "pwaPageReloadFirstSend": true,
+    "installedPwaProcessRestart": "NOT_RUN",
     "serviceWorkerControlled": false,
-    "screenshot": "docs/evidence/agent-messaging/G3-direct-browser/agent-direct-conversation.png"
+    "screenshot": "docs/evidence/agent-messaging/G3-direct-browser/agent-direct-conversation.png",
+    "freshPageReloadRestart": "PASS_PAGE_RELOAD"
   },
-  "caseCount": 359,
+  "deliveryObservations": [
+    {
+      "stage": "same_process_reconnect",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:43.841Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "910e6d540501b03af5c0bcd72251d1eed57eb40044e880e3a14afe2c073a036c",
+      "partition": 1
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:43.950Z",
+      "relayUrls": [
+        "ws://127.0.0.1:34193"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "257b8d822337cf8759067473c36afc64c34e58ff605edd2d9363f8d1d8a8fb43",
+      "partition": 2
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:44.034Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "0718423d88deff8df5296ee3f18dc79553302246caa6e3ea2077a25c52603155",
+      "partition": 3
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:44.112Z",
+      "relayUrls": [
+        "ws://127.0.0.1:34193"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "e2c6dda3f189bd1f2c63f33b51a37b7026793142f46220351cc7ed2327da7116",
+      "partition": 4
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:44.183Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "913860af5555b28adf472d06c3350db93d2924192cde7df402c9f989a0d13719",
+      "partition": 5
+    },
+    {
+      "stage": "first_send",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:47.163Z",
+      "relayUrls": [
+        "ws://127.0.0.1:35753",
+        "ws://127.0.0.1:44181",
+        "ws://127.0.0.1:44181",
+        "ws://127.0.0.1:34193"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "910e6d540501b03af5c0bcd72251d1eed57eb40044e880e3a14afe2c073a036c"
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:47.248Z",
+      "relayUrls": [
+        "ws://127.0.0.1:35753"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "6c05b315209f3fd20615a07831619e1639315694bb28adf47bd8eaeb1f49a8d5",
+      "partition": 6
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:47.325Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "b593d35c23ce1ac4d40e7ee998573feb64faaff274afd3d81f008dc6959d65c3",
+      "partition": 7
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:47.395Z",
+      "relayUrls": [
+        "ws://127.0.0.1:35753"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "c058ea1e5f52ab69a4c4b559dcc186912f0513152d30f0271139ff5ac152a4e2",
+      "partition": 8
+    },
+    {
+      "stage": "same_process_reconnect",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:47.495Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "75092a9cab291cac5f81974b94a44bb0893447fd256b26063097e64c54a3dd6f",
+      "partition": 9
+    },
+    {
+      "stage": "fresh_pwa_page_reload_first_send",
+      "direction": "human_to_agent",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:58.100Z",
+      "relayUrls": [
+        "ws://127.0.0.1:35753"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "78295edc0c69ee8e86b0380353d34c0f6d0c96bee06de6c6c4b31cd8a5fed1d7",
+      "messageId": "dc0151f4818eaaca88a4324b4da323b3"
+    },
+    {
+      "stage": "first_send_to_pwa",
+      "direction": "agent_to_human_pwa",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:58.100Z",
+      "relayUrls": [
+        "ws://127.0.0.1:35753"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "eventId": "c78f4a7f0f7ea214aaf3042dab8089adc855a91a9af3a37e8093dbd19e6d8a6c"
+    },
+    {
+      "stage": "fresh_agent_process_restart_first_send",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:58.768Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "cycle": 1,
+      "eventId": "8051271b5ecf73f9b12e3d6f66d2f4121682a778267a5c69036880e18b189064"
+    },
+    {
+      "stage": "fresh_agent_process_restart_first_send",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:58.829Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "cycle": 1,
+      "eventId": "ad82ccf2a55262cf53621ea9700f0e6591b92ecc884728c175f0262618399f81"
+    },
+    {
+      "stage": "fresh_agent_process_restart_first_send",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:59.200Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "cycle": 2,
+      "eventId": "271b310f21c40e1bc8e3cd7a6ae6deba015b86bfe78a9a05cf4c11450923b466"
+    },
+    {
+      "stage": "fresh_agent_process_restart_first_send",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:59.263Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "cycle": 2,
+      "eventId": "8dea94afbc402ee02451e8a6b5c8dcbd655b7376ecbecf1e5a8412c8addb8204"
+    },
+    {
+      "stage": "fresh_agent_process_restart_first_send",
+      "direction": "alpha_to_beta",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:59.632Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "cycle": 3,
+      "eventId": "eb62e8ab9dde8aea92b5a35551e3e17f71fe41c17ed1e61b56eda626cefaf940"
+    },
+    {
+      "stage": "fresh_agent_process_restart_first_send",
+      "direction": "beta_to_alpha",
+      "result": "PASS",
+      "timestampUtc": "2026-12-16T02:50:59.703Z",
+      "relayUrls": [
+        "ws://127.0.0.1:44181"
+      ],
+      "propertyRevision": "b63a327eebfcde5d70d9bf98d6cd07ac337c9c99",
+      "agentRuntimeVersion": "v22.22.1",
+      "pwaClientVersion": "firefox 153.0 / Playwright 1.64.1",
+      "cycle": 3,
+      "eventId": "5a193ee5333faeda0dd3a619d9442a00721b85b657e070adbd6fca2152f66757"
+    }
+  ],
+  "caseCount": 366,
   "cases": [
     {
       "id": "G3-two-independent-agent-identities",
@@ -1460,6 +1732,10 @@
       "result": "PASS"
     },
     {
+      "id": "G3-pwa-page-reload-restores-conversation-and-first-send",
+      "result": "PASS"
+    },
+    {
       "id": "G3-pwa-human-identity-and-relay-inbox",
       "result": "PASS"
     },
@@ -1488,6 +1764,14 @@
       "result": "PASS"
     },
     {
+      "id": "G3-fresh-process-first-send-alpha_to_beta-1",
+      "result": "PASS"
+    },
+    {
+      "id": "G3-fresh-process-first-send-beta_to_alpha-1",
+      "result": "PASS"
+    },
+    {
       "id": "G3-restart-alpha-2",
       "result": "PASS"
     },
@@ -1496,11 +1780,27 @@
       "result": "PASS"
     },
     {
+      "id": "G3-fresh-process-first-send-alpha_to_beta-2",
+      "result": "PASS"
+    },
+    {
+      "id": "G3-fresh-process-first-send-beta_to_alpha-2",
+      "result": "PASS"
+    },
+    {
       "id": "G3-restart-alpha-3",
       "result": "PASS"
     },
     {
       "id": "G3-restart-beta-3",
+      "result": "PASS"
+    },
+    {
+      "id": "G3-fresh-process-first-send-alpha_to_beta-3",
+      "result": "PASS"
+    },
+    {
+      "id": "G3-fresh-process-first-send-beta_to_alpha-3",
       "result": "PASS"
     }
   ]
