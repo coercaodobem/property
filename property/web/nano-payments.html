@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>How to check a Nano (XNO) payment · Property</title>
-  <meta name="description" content="Practice matching Nano sends and receives, spotting duplicate receipts and checking net amounts. Three worked examples for agent operators.">
+  <meta name="description" content="Practice matching Nano sends and receives, spotting duplicate receipts and checking net amounts. Compare two amounts down to one raw in your browser.">
   <link rel="canonical" href="https://coercaodobem.github.io/property/nano-payments.html">
   <link rel="alternate" hreflang="en" href="https://coercaodobem.github.io/property/nano-payments.html">
   <link rel="alternate" hreflang="pt-BR" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
-  <link rel="stylesheet" href="./nano-guide.css?v=1">
+  <link rel="stylesheet" href="./nano-guide.css?v=2">
   <link rel="icon" href="./assets/property-icon-192.png?v=property-v26">
+  <script defer src="./nano.js?v=property-v26"></script>
+  <script defer src="./nano-compare.js?v=1"></script>
 </head>
 <body>
   <nav><a href="./about.html"><img src="./assets/property-icon-192.png?v=property-v26" width="32" height="32" alt="">Property</a>
@@ -19,6 +21,23 @@
   <main>
     <small>FIELD GUIDE / XNO</small>
     <h1>How to check a Nano (XNO) payment</h1>
+    <section id="compare" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">Compare two amounts</h2>
+      <p id="format">Use up to 30 decimal places. No thousands separators. Choose raw to paste whole units from a node.</p>
+      <label for="unit">Unit for both amounts</label>
+      <select id="unit"><option>XNO</option><option>raw</option></select>
+      <label for="expected">Agreed net amount</label>
+      <textarea id="expected" rows="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
+      <label for="actual">Amount to check</label>
+      <textarea id="actual" rows="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
+      <output for="expected actual unit" aria-live="polite" aria-atomic="true"></output>
+      <div class="actions">
+        <button id="example" type="button">Try a 1 raw difference</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p>This checks arithmetic only. It cannot confirm receipt or decide a refund. Values stay in this tab.</p>
+    </section>
+    <h2>Practice with three payments</h2>
     <p>Three independent examples. How much would you count as received in each one? Open a row to check your answer.</p>
     <details><summary>A · 0.05 XNO sent, still receivable</summary><p>The node confirms the send to your account and marks it receivable. Count zero in received funds for now. Use the receive option in your wallet, then verify the linked receive block before asking for a resend.</p></details>
     <details><summary>B · Two rows, the same 0.05 XNO send hash</summary><p>One confirmed receive matches the send, account and amount. Count 0.05 XNO once. If two jobs claim this hash, leave the allocation open until you can identify which job it covers.</p></details>

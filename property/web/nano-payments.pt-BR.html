@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Como conferir um pagamento em Nano (XNO) · Property</title>
-  <meta name="description" content="Aprenda a conferir envios e recebimentos em Nano, identificar duplicatas e comparar valores líquidos. Três exemplos para operadores de agentes.">
+  <meta name="description" content="Aprenda a conferir envios e recebimentos em Nano, identificar duplicatas e comparar valores líquidos. Compare dois valores no navegador com precisão de 1 raw.">
   <link rel="canonical" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
   <link rel="alternate" hreflang="en" href="https://coercaodobem.github.io/property/nano-payments.html">
   <link rel="alternate" hreflang="pt-BR" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
-  <link rel="stylesheet" href="./nano-guide.css?v=1">
+  <link rel="stylesheet" href="./nano-guide.css?v=2">
   <link rel="icon" href="./assets/property-icon-192.png?v=property-v26">
+  <script defer src="./nano.js?v=property-v26"></script>
+  <script defer src="./nano-compare.js?v=1"></script>
 </head>
 <body>
   <nav><a href="./about.pt-BR.html"><img src="./assets/property-icon-192.png?v=property-v26" width="32" height="32" alt="">Property</a>
@@ -19,6 +21,23 @@
   <main>
     <small>GUIA PRÁTICO / XNO</small>
     <h1>Como conferir um pagamento em Nano (XNO)</h1>
+    <section id="compare" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">Compare dois valores</h2>
+      <p id="format">Use até 30 casas decimais, sem separador de milhar. Escolha raw para colar valores inteiros do nó.</p>
+      <label for="unit">Unidade dos dois valores</label>
+      <select id="unit"><option>XNO</option><option>raw</option></select>
+      <label for="expected">Valor líquido combinado</label>
+      <textarea id="expected" rows="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
+      <label for="actual">Valor a conferir</label>
+      <textarea id="actual" rows="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
+      <output for="expected actual unit" aria-live="polite" aria-atomic="true"></output>
+      <div class="actions">
+        <button id="example" type="button">Testar diferença de 1 raw</button>
+        <button id="clear" type="button">Limpar</button>
+      </div>
+      <p>A comparação só faz a conta. Ela não confirma recebimento nem determina reembolso. Os valores ficam nesta aba.</p>
+    </section>
+    <h2>Pratique com três pagamentos</h2>
     <p>Três exemplos independentes. Quanto você contabilizaria como recebido em cada um? Abra cada linha para conferir.</p>
     <details><summary>A · 0,05 XNO enviados, ainda a receber</summary><p>O nó confirma o envio para sua conta e indica que o valor ainda está a receber. Por enquanto, conte zero como recebido. Use a opção de receber na carteira e confira o bloco de recebimento vinculado antes de pedir outro envio.</p></details>
     <details><summary>B · Duas linhas, o mesmo hash de envio de 0,05 XNO</summary><p>Um recebimento confirmado corresponde ao envio, à conta e ao valor. Conte 0,05 XNO uma vez. Se dois trabalhos indicam esse hash, deixe a atribuição em aberto até identificar qual foi pago.</p></details>

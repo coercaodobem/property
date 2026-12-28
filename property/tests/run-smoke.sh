@@ -10,6 +10,7 @@ for test_file in \
   payment-card-smoke.mjs \
   payment-uris-smoke.mjs \
   nano-units-smoke.mjs \
+  nano-compare-smoke.mjs \
   marketplace-smoke.mjs \
   offline/marketplace-g6-fixed-count.mjs \
   campaigns-smoke.mjs \

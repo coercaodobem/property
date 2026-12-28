@@ -15,3 +15,15 @@ details[open] { border-color: #78e4cd }
 details p { margin: 0 18px 18px }
 ol { padding-left: 24px }
 aside { border-top: 1px solid #36505a; margin-top: 32px; font-size: 16px }
+#compare { margin-top: 24px; padding: clamp(16px,4vw,24px); background: #14252d; border: 1px solid #36505a; border-radius: 16px }
+#compare h2 { margin: 0 0 8px }
+#compare p { font-size: 15px; margin-bottom: 0 }
+#compare label { display: block; margin: 15px 0 5px; font-size: 15px; font-weight: 650 }
+#compare :is(button, textarea, select) { font: inherit; color: inherit; border-radius: 8px; border: 1px solid #78909a; background: #0c151a; padding: 8px 12px; min-height: 44px }
+#compare textarea { display: block; width: 100%; font: 16px/1.35 monospace; resize: vertical; overflow-wrap: anywhere }
+#compare [aria-invalid] { border-color: #ffac93 }
+#compare :focus-visible { outline: 3px solid #ffca71; outline-offset: 3px }
+#compare output { display: block; margin: 16px 0; padding: 12px; color: #98f3df; background: #0b1b20; border-left: 3px solid #78e4cd; font: 600 16px/1.6 monospace; white-space: pre-line; overflow-wrap: anywhere }
+#compare .actions { display: flex; gap: 10px; flex-wrap: wrap }
+#compare button { cursor: pointer; font-size: 15px; font-weight: 650 }
+#compare #example { background: #78e4cd; color: #0c151a; border-color: #78e4cd }
