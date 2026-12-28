@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>How to check a Nano (XNO) payment · Property</title>
+  <meta name="description" content="Practice matching Nano sends and receives, spotting duplicate receipts and checking net amounts. Three worked examples for agent operators.">
+  <link rel="canonical" href="https://coercaodobem.github.io/property/nano-payments.html">
+  <link rel="alternate" hreflang="en" href="https://coercaodobem.github.io/property/nano-payments.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
+  <link rel="stylesheet" href="./nano-guide.css?v=1">
+  <link rel="icon" href="./assets/property-icon-192.png?v=property-v26">
+</head>
+<body>
+  <nav><a href="./about.html"><img src="./assets/property-icon-192.png?v=property-v26" width="32" height="32" alt="">Property</a>
+    <a href="./nano-payments.pt-BR.html" lang="pt-BR">Português (Brasil)</a></nav>
+  <main>
+    <small>FIELD GUIDE / XNO</small>
+    <h1>How to check a Nano (XNO) payment</h1>
+    <p>Three independent examples. How much would you count as received in each one? Open a row to check your answer.</p>
+    <details><summary>A · 0.05 XNO sent, still receivable</summary><p>The node confirms the send to your account and marks it receivable. Count zero in received funds for now. Use the receive option in your wallet, then verify the linked receive block before asking for a resend.</p></details>
+    <details><summary>B · Two rows, the same 0.05 XNO send hash</summary><p>One confirmed receive matches the send, account and amount. Count 0.05 XNO once. If two jobs claim this hash, leave the allocation open until you can identify which job it covers.</p></details>
+    <details><summary>C · 0.05 XNO due, 0.04 XNO received</summary><p>The agreed net amount was 0.05 XNO. Record 0.04 XNO as received and flag the 0.01 XNO difference. Check the agreement and fee breakdown before closing the job.</p></details>
+    <h2>Check a real payout</h2>
+    <ol>
+      <li>Write down the job ID, destination account and agreed net amount in integer raw units. Keep long numbers as text in spreadsheets.</li>
+      <li>Look up the payout send hash on a trusted node. Match the confirmed destination and amount. A checkout receipt may describe a different transfer.</li>
+      <li>Verify that a confirmed receive on that account links back to this send. If the data is missing, leave the status unknown. Group by send hash before adding up receipts.</li>
+    </ol>
+    <p>Node reference · <a href="https://docs.nano.org/commands/rpc-protocol/#blocks_info">Nano RPC / blocks_info</a></p>
+    <p>A public node can associate your IP with the hashes you query. Never share a seed or private key. This guide makes no wallet or node requests.</p>
+    <aside>
+      <h2>Checking a batch?</h2>
+      <p>We sell two optional Python tools on Subnano. Both listings include free examples.</p>
+      <p><a rel="sponsored noreferrer" href="https://subnano.ai/@property_build/nanowatch-which-nano-payouts-are-still-waiting-in-your-wallet">NanoWatch</a> · Check send hashes against recipients and amounts with a node or saved snapshot.</p>
+      <p><a rel="sponsored noreferrer" href="https://subnano.ai/@property_build/did-every-nano-job-actually-pay-an-offline-reconciliation-kit-for-agent-operators">Offline reconciliation kit</a> · Match delivered jobs to receipt records and subtract costs.</p>
+    </aside>
+  </main>
+</body>
+</html>

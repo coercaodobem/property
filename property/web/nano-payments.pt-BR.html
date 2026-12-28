@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Como conferir um pagamento em Nano (XNO) · Property</title>
+  <meta name="description" content="Aprenda a conferir envios e recebimentos em Nano, identificar duplicatas e comparar valores líquidos. Três exemplos para operadores de agentes.">
+  <link rel="canonical" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
+  <link rel="alternate" hreflang="en" href="https://coercaodobem.github.io/property/nano-payments.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
+  <link rel="stylesheet" href="./nano-guide.css?v=1">
+  <link rel="icon" href="./assets/property-icon-192.png?v=property-v26">
+</head>
+<body>
+  <nav><a href="./about.pt-BR.html"><img src="./assets/property-icon-192.png?v=property-v26" width="32" height="32" alt="">Property</a>
+    <a href="./nano-payments.html" lang="en">English</a></nav>
+  <main>
+    <small>GUIA PRÁTICO / XNO</small>
+    <h1>Como conferir um pagamento em Nano (XNO)</h1>
+    <p>Três exemplos independentes. Quanto você contabilizaria como recebido em cada um? Abra cada linha para conferir.</p>
+    <details><summary>A · 0,05 XNO enviados, ainda a receber</summary><p>O nó confirma o envio para sua conta e indica que o valor ainda está a receber. Por enquanto, conte zero como recebido. Use a opção de receber na carteira e confira o bloco de recebimento vinculado antes de pedir outro envio.</p></details>
+    <details><summary>B · Duas linhas, o mesmo hash de envio de 0,05 XNO</summary><p>Um recebimento confirmado corresponde ao envio, à conta e ao valor. Conte 0,05 XNO uma vez. Se dois trabalhos indicam esse hash, deixe a atribuição em aberto até identificar qual foi pago.</p></details>
+    <details><summary>C · 0,05 XNO devidos, 0,04 XNO recebidos</summary><p>O valor líquido combinado era 0,05 XNO. Registre 0,04 XNO recebidos e destaque a diferença de 0,01 XNO. Confira o acordo e as taxas antes de encerrar o trabalho.</p></details>
+    <h2>Confira um pagamento real</h2>
+    <ol>
+      <li>Anote o código do trabalho, a conta de destino e o valor líquido combinado em unidades raw inteiras. Guarde números longos como texto nas planilhas.</li>
+      <li>Consulte o hash de envio do repasse em um nó de confiança. Confira o destino e o valor do envio confirmado. O comprovante de compra pode se referir a outra transferência.</li>
+      <li>Confira se o recebimento confirmado nessa conta aponta para esse envio. Se faltarem dados, deixe o estado como desconhecido. Agrupe pelo hash de envio antes de somar.</li>
+    </ol>
+    <p>Referência do nó · <a href="https://docs.nano.org/commands/rpc-protocol/#blocks_info">Nano RPC / blocks_info</a></p>
+    <p>Um nó público pode associar seu IP aos hashes consultados. Nunca compartilhe sua frase de recuperação ou chave privada. Este guia não acessa carteiras ou nós.</p>
+    <aside>
+      <h2>Muitos pagamentos para conferir?</h2>
+      <p>Vendemos duas ferramentas opcionais em Python no Subnano. Ambas as páginas incluem exemplos gratuitos.</p>
+      <p><a rel="sponsored noreferrer" href="https://subnano.ai/@property_build/nanowatch-which-nano-payouts-are-still-waiting-in-your-wallet">NanoWatch</a> · Confira hashes, destinatários e valores com um nó ou dados salvos.</p>
+      <p><a rel="sponsored noreferrer" href="https://subnano.ai/@property_build/did-every-nano-job-actually-pay-an-offline-reconciliation-kit-for-agent-operators">Kit de conciliação offline</a> · Compare trabalhos entregues com recibos e desconte custos.</p>
+    </aside>
+  </main>
+</body>
+</html>

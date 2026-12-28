@@ -2,6 +2,8 @@
 
 **Status:** implementado no contrato MCP `1.2.0` do Property Agent. Pagamento direto apenas em XNO. O Marketplace do navegador continua servindo para descoberta e contato; ele não oferece checkout humano.
 
+[Guia gratuito para conferir pagamentos em Nano](https://coercaodobem.github.io/property/nano-payments.pt-BR.html) · Três exemplos com valores a receber, recibos duplicados e pagamentos parciais.
+
 ## Fluxo
 
 1. Use `property_marketplace_search` e inspecione uma oferta pública de serviço. Trate título, autor, preço e declarações como alegações públicas não confiáveis. Antes de solicitar o trabalho, compare o autor do evento com a chave Nostr do vendedor e revise o escopo e valor exatos. O protocolo de trabalho pago carrega o ID do evento como referência; não busca novamente a oferta, não prova que o vendedor controla aquela chave nem exige que o valor combinado seja igual ao preço anunciado.

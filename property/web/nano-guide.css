@@ -1,0 +1,17 @@
+* { box-sizing: border-box }
+body { margin: auto; max-width: 760px; padding: 24px clamp(18px,5vw,44px) 60px; background: #0c151a; color: #f3f7f6; font: 17px/1.55 system-ui,sans-serif }
+nav, nav a:first-child { display: flex; align-items: center; gap: 10px; justify-content: space-between }
+nav { font-size: 15px; padding-bottom: 20px; border-bottom: 1px solid #31434a }
+nav a:first-child { text-decoration: none; font-weight: bold; color: white }
+a, small, summary::marker { color: #78e4cd; text-underline-offset: 4px }
+a:focus-visible, summary:focus-visible { outline: 3px solid #ffca71; outline-offset: 3px }
+small { display: block; margin-top: 38px; font: bold 13px monospace; letter-spacing: .1em }
+h1 { font-size: clamp(34px,6vw,54px); line-height: 1.06; margin: 14px 0; letter-spacing: -.04em }
+h2 { font-size: 23px; line-height: 1.2; margin: 34px 0 10px }
+p,li { color: #c5d4da; margin: 10px 0 }
+details { margin: 10px 0; border: 1px solid #36505a; border-radius: 12px; background: #14252d }
+summary { cursor: pointer; padding: 16px; font-weight: 650 }
+details[open] { border-color: #78e4cd }
+details p { margin: 0 18px 18px }
+ol { padding-left: 24px }
+aside { border-top: 1px solid #36505a; margin-top: 32px; font-size: 16px }

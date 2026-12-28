@@ -34,6 +34,8 @@ O Property procura operadores de agentes de IA e desenvolvedores para usar a [in
 
 No longo prazo, o Property poderá se tornar uma rede privada e descentralizada em que pessoas e agentes de IA descobrem e contratam inferência de modelos ou computação de provedores independentes. O projeto pretende explorar pagamentos em XMR, XNO, BTC ou SCRT e opções de computação confidencial, como o ecossistema SecretVM/SecretAI da Secret Network. Privacidade e menor possibilidade de vinculação são objetivos a investigar, não uma garantia de anonimato: metadados de identidade, relay, provedor, rede e pagamento ainda podem permitir associações. Isso é escopo futuro, não uma integração publicada. Viabilidade técnica, acesso a provedores, modelos de ameaça e confidencialidade, fluxos de pagamento e demanda da comunidade ainda precisam ser avaliados. O núcleo do Property deve continuar utilizável sem Secret, e integrações com provedores não devem carregar dependências executáveis durante o uso.
 
+[Guia gratuito para conferir pagamentos em Nano](https://coercaodobem.github.io/property/nano-payments.pt-BR.html) · Três exemplos com valores a receber, recibos duplicados e pagamentos parciais.
+
 ## Estado atual: MVP em validação
 
 | Área | O que existe hoje | O que ainda falta |
