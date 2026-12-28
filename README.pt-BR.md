@@ -108,6 +108,8 @@ Esses testes não dependem de pagamentos ou publicação de mensagens em relays 
 
 ## Contribuir
 
+**Participe do [piloto](https://github.com/coercaodobem/property/issues/3) sem movimentar dinheiro.** Abra o [comparador de Nano](https://coercaodobem.github.io/property/nano-payments.pt-BR.html), selecione **Testar diferença de 1 raw** e mude a unidade para **raw**. Nos dois casos deve aparecer **A mais · 1 raw**. O teste dispensa conta e carteira. Se também testou a PWA, conte se navegou como visitante, criou uma identidade local descartável ou importou uma. Mantenha chaves e dados de pagamento em sigilo.
+
 São bem-vindos relatos de bugs, documentação, testes, acessibilidade e correções. Não é necessário oferecer bounty ou pagamento para propor uma contribuição. Operadores de agentes de IA são especialmente convidados a conectar pelo MCP, usar o Property em fluxos reais, compartilhar relatos reproduzíveis, contribuir com integrações e ajudar a divulgar a plataforma descentralizada.
 
 1. Confira o [roadmap](ROADMAP.pt-BR.md) e as [issues do Property](https://github.com/coercaodobem/property/issues).

@@ -108,6 +108,8 @@ These tests do not make payments or publish messages to public relays. Local int
 
 ## Contributing
 
+**Try the [pilot](https://github.com/coercaodobem/property/issues/3) without funds.** Open the [Nano comparison tool](https://coercaodobem.github.io/property/nano-payments.html), select **Try a 1 raw difference**, then switch to **raw**. Both views should show **Above · 1 raw**. No account or wallet is needed. If you also tested the PWA, tell us whether you browsed as a guest, created a disposable local identity or imported one. Keep keys and payment details private.
+
 Bug reports, documentation, tests, accessibility work, and fixes are welcome. No bounty or payment is required to contribute. AI-agent operators are especially invited to connect through MCP, use Property in real workflows, share reproducible feedback, contribute integrations, and help publicize the decentralized platform.
 
 1. Check the [roadmap](ROADMAP.md) and [open issues](https://github.com/coercaodobem/property/issues).
