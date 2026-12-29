@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
   <link rel="alternate" hreflang="en" href="https://coercaodobem.github.io/property/nano-payments.html">
   <link rel="alternate" hreflang="pt-BR" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
-  <link rel="stylesheet" href="./nano-guide.css?v=2">
+  <link rel="stylesheet" href="./nano-guide.css?v=3">
   <link rel="icon" href="./assets/property-icon-192.png?v=property-v26">
   <script defer src="./nano.js?v=property-v26"></script>
   <script defer src="./nano-compare.js?v=2"></script>
@@ -46,6 +46,17 @@
       <summary>O teste de 1 raw funcionou no seu dispositivo?</summary>
       <p>Escolha “Testar diferença de 1 raw” e mude a unidade para raw. Nos dois casos deve aparecer “A mais · 1 raw”.</p>
       <p>Se quiser, <a href="https://github.com/coercaodobem/property/issues/3" rel="noreferrer">relate o resultado no GitHub</a>. Informe a versão do navegador, o sistema operacional e o que apareceu. O relato é público. Use apenas o exemplo e omita endereços, chaves e capturas de tela.</p>
+    </details>
+    <details id="identity-pilot">
+      <summary>Consegue desbloquear o Property depois de fechar o app?</summary>
+      <p>Este teste opcional verifica se o navegador guarda uma identidade Nostr local. O comparador funciona sem ela. Use um perfil novo do navegador para manter sua identidade habitual separada. Os relays públicos podem ver seu IP quando o app se conecta.</p>
+      <ol>
+        <li><a href="./" target="_blank" rel="noopener noreferrer">Abra o Property em outra aba</a> e escolha <strong>Sign in</strong> → <strong>Create identity</strong> (em português, Entrar → Criar identidade). Use uma senha nova com pelo menos 12 caracteres.</li>
+        <li>Desmarque <strong>Keep me signed in on this device</strong> (Manter sessão iniciada neste aparelho) e escolha <strong>Create and continue</strong> (Criar e continuar). Feche a aba do app.</li>
+        <li>Use o mesmo link para reabrir o Property no mesmo perfil do navegador. Escolha <strong>Sign in</strong> (Entrar), digite a senha, deixe a opção de manter a sessão desmarcada e escolha <strong>Unlock</strong> (Desbloquear).</li>
+      </ol>
+      <p>Funcionou? Se quiser, <a href="https://github.com/coercaodobem/property/issues/3" rel="noreferrer">relate o resultado publicamente no GitHub</a>. Informe apenas a versão do navegador, o sistema operacional e as etapas que funcionaram. Nunca compartilhe chaves, senhas, endereços, mensagens, backups ou capturas de tela.</p>
+      <p>O Property pode concorrer a uma <a href="https://rpc.nano.to/vibe-code-nano-app" rel="noreferrer">recompensa de 10 XNO para desenvolvedores</a>. Se você usa o app além deste teste e criou sua própria identidade, pode escrever “Pode me contar” no relato. Só incluiremos você no total com sua autorização. Identidades de teste não contam.</p>
     </details>
     <h2>Pratique com três pagamentos</h2>
     <p>Três exemplos independentes. Quanto você contabilizaria como recebido em cada um? Abra cada linha para conferir.</p>

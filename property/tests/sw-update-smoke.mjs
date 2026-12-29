@@ -49,6 +49,27 @@ assert.deepEqual(deleted.sort(), ['liberdade-shell-v4', 'property-shell-v5']);
 assert.equal(claimed, true);
 assert.equal(importedScripts[0], './share-inbox.js?v=property-v34', 'the update harness records the worker local inbox dependency');
 
+// Only the static guides can drop a query. Asset versions and app launch
+// parameters must still select their exact cache keys.
+context.self.registration = { scope };
+const lookup = [];
+context.caches.match = async input => {
+  lookup.push(typeof input === 'string' ? input : input.url);
+  return 'offline hit';
+};
+for (const [path, expected] of [
+  ['nano-payments.html?utm_source=test', 'nano-payments.html'],
+  ['nano-payments.pt-BR.html?ref=link', 'nano-payments.pt-BR.html'],
+  ['?launch=share', '?launch=share'],
+  ['nano-guide.css?v=3', 'nano-guide.css?v=3'],
+  ['other/nano-payments.html?a=1', 'other/nano-payments.html?a=1'],
+]) {
+  let reply;
+  listeners.fetch({ request: new context.Request(path), respondWith(promise) { reply = promise; } });
+  assert.equal(await reply, 'offline hit');
+  assert.equal(lookup.pop(), new URL(expected, scope).href);
+}
+
 const failedListeners = {};
 const failedDeletes = [];
 let failureSkippedWaiting = false;

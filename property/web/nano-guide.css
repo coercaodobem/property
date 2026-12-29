@@ -13,6 +13,7 @@ details { margin: 10px 0; border: 1px solid #36505a; border-radius: 12px; backgr
 summary { cursor: pointer; padding: 16px; font-weight: 650 }
 details[open] { border-color: #78e4cd }
 details p { margin: 0 18px 18px }
+details ol { margin: 0 18px 18px }
 ol { padding-left: 24px }
 aside { border-top: 1px solid #36505a; margin-top: 32px; font-size: 16px }
 #compare { margin-top: 24px; padding: clamp(16px,4vw,24px); background: #14252d; border: 1px solid #36505a; border-radius: 16px }

@@ -10,6 +10,13 @@ for (const lang of ['en', 'pt-BR']) {
   const assets = [...html.matchAll(/(?:src|href)="(\.\/nano-[^"]+\?v=\d+|\.\/nano.js\?v=property-v\d+)"/g)];
   assert.equal(assets.length, 3);
   for (const [, path] of assets) assert.ok(worker.includes("'" + path + "'"));
+  const pilot = html.match(/<details id="identity-pilot">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(pilot);
+  assert.ok(pilot.includes('href="./" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(pilot.includes('https://github.com/coercaodobem/property/issues/3'));
+  assert.ok(pilot.includes('https://rpc.nano.to/vibe-code-nano-app'));
+  assert.doesNotMatch(pilot, /<(?:form|input|script|iframe|img)\b/i);
+  assert.ok(pilot.includes(lang === 'en' ? 'Test identities do not count' : 'Identidades de teste não contam'));
   const ids = ['compare', 'expected', 'actual', 'unit', 'example', 'clear', 'expected-unit', 'actual-unit'];
   const nodes = {};
   let focused;
