@@ -10,12 +10,13 @@ for (const lang of ['en', 'pt-BR']) {
   const assets = [...html.matchAll(/(?:src|href)="(\.\/nano-[^"]+\?v=\d+|\.\/nano.js\?v=property-v\d+)"/g)];
   assert.equal(assets.length, 3);
   for (const [, path] of assets) assert.ok(worker.includes("'" + path + "'"));
-  const ids = ['compare', 'expected', 'actual', 'unit', 'example', 'clear'];
+  const ids = ['compare', 'expected', 'actual', 'unit', 'example', 'clear', 'expected-unit', 'actual-unit'];
   const nodes = {};
   let focused;
   for (const id of ids) {
     assert.ok(html.includes('id="' + id + '"'));
     nodes[id] = {
+      id,
       addEventListener(name, fn) { this[name] = fn; },
       setAttribute(key, value) { this[key] = value; },
       removeAttribute(key) { delete this[key]; },
@@ -35,6 +36,37 @@ for (const lang of ['en', 'pt-BR']) {
   unit.value = 'raw';
   unit.change();
   assert.equal(BigInt(actual.value) - BigInt(expected.value), 1n);
+  unit.value = 'XNO';
+  unit.change();
+  assert.equal(actual.value, exact);
+  for (const value of ['mixed', 'reverse']) {
+    assert.ok(html.includes('value="' + value + '"'));
+    unit.value = value;
+    unit.change();
+    const rawField = value === 'mixed' ? actual : expected;
+    const xnoField = value === 'mixed' ? expected : actual;
+    assert.equal(nodes[rawField.id + '-unit'].textContent, 'raw');
+    assert.equal(nodes[xnoField.id + '-unit'].textContent, 'XNO');
+    assert.equal(rawField.inputMode, 'numeric');
+    assert.equal(xnoField.inputMode, 'decimal');
+    assert.equal(rawField.value, String(5n * 10n ** 27n + (value === 'mixed' ? 1n : 0n)));
+    assert.ok(out.textContent.startsWith(lang === 'en' ? 'Above · 1 raw' : 'A mais · 1 raw'));
+    rawField.value = '0.005';
+    rawField.input();
+    unit.value = 'raw';
+    unit.change();
+    assert.equal(unit.value, value);
+    assert.equal(focused, rawField.id);
+    assert.equal(rawField.value, '0.005');
+    assert.match(out.textContent, /raw/);
+    clear.click();
+    assert.equal(unit.value, value);
+    xnoField.value = '0,005';
+    rawField.value = String(5n * 10n ** 27n);
+    rawField.input();
+    assert.match(out.textContent, /0 raw/);
+    example.click();
+  }
   unit.value = 'XNO';
   unit.change();
   assert.equal(actual.value, exact);

@@ -6,14 +6,14 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>How to check a Nano (XNO) payment · Property</title>
-  <meta name="description" content="Practice matching Nano sends and receives, spotting duplicate receipts and checking net amounts. Compare two amounts down to one raw in your browser.">
+  <meta name="description" content="Compare a Nano payout in raw against a quote in XNO, down to one raw. Check duplicate receipts and match sends to receives without connecting a wallet.">
   <link rel="canonical" href="https://coercaodobem.github.io/property/nano-payments.html">
   <link rel="alternate" hreflang="en" href="https://coercaodobem.github.io/property/nano-payments.html">
   <link rel="alternate" hreflang="pt-BR" href="https://coercaodobem.github.io/property/nano-payments.pt-BR.html">
   <link rel="stylesheet" href="./nano-guide.css?v=2">
   <link rel="icon" href="./assets/property-icon-192.png?v=property-v26">
   <script defer src="./nano.js?v=property-v26"></script>
-  <script defer src="./nano-compare.js?v=1"></script>
+  <script defer src="./nano-compare.js?v=2"></script>
 </head>
 <body>
   <nav><a href="./about.html"><img src="./assets/property-icon-192.png?v=property-v26" width="32" height="32" alt="">Property</a>
@@ -23,12 +23,17 @@
     <h1>How to check a Nano (XNO) payment</h1>
     <section id="compare" aria-labelledby="compare-title" hidden>
       <h2 id="compare-title">Compare two amounts</h2>
-      <p id="format">Use up to 30 decimal places. No thousands separators. Choose raw to paste whole units from a node.</p>
-      <label for="unit">Unit for both amounts</label>
-      <select id="unit"><option>XNO</option><option>raw</option></select>
-      <label for="expected">Agreed net amount</label>
+      <p id="format">Choose a unit for each amount before pasting. Changing units converts the values already entered. Use up to 30 decimals for XNO and whole numbers for raw. Omit thousands separators.</p>
+      <label for="unit">Units · agreed / observed</label>
+      <select id="unit">
+        <option value="XNO">XNO / XNO</option>
+        <option value="mixed">XNO / raw</option>
+        <option value="reverse">raw / XNO</option>
+        <option value="raw">raw / raw</option>
+      </select>
+      <label for="expected">Agreed net amount (<span id="expected-unit">XNO</span>)</label>
       <textarea id="expected" rows="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
-      <label for="actual">Amount to check</label>
+      <label for="actual">Amount to check (<span id="actual-unit">XNO</span>)</label>
       <textarea id="actual" rows="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
       <output for="expected actual unit" aria-live="polite" aria-atomic="true"></output>
       <div class="actions">
